@@ -647,3 +647,16 @@ footer {
 @media (max-width: 620px) {
   .research-item { padding: 25px; }
 }
+
+
+/* PathWise live-platform call to action */
+.pathwise-page .detail-actions .button.primary {
+  background: var(--accent);
+  border-color: var(--accent-ink);
+  color: #073d33;
+}
+.pathwise-page .detail-actions .button.primary:hover {
+  background: var(--accent-ink);
+  border-color: var(--accent-ink);
+  color: #ffffff;
+}
