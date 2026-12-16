@@ -10,30 +10,29 @@
 <body class="detail-page">
   <header class="detail-header">
     <a class="brand" href="../index.html">VL</a>
-    <a class="back-link" href="../index.html#projects">← Back to projects</a>
+    <a class="back-link" href="../index.html#research">← Back to research</a>
   </header>
   <main>
     <section class="detail-hero">
-      <p class="eyebrow">PROJECT 02 · DATA & RESEARCH</p>
+      <p class="eyebrow">RESEARCH · DATA & PUBLIC HEALTH</p>
       <h1>Where Need and Shortage Overlap</h1>
-      <p class="detail-subtitle">Prioritizing mental health outreach across California counties by combining frequent mental distress, economic hardship, and provider availability.</p>
+      <p class="detail-subtitle">Examining where mental distress, economic hardship, and limited provider availability intersect across California counties.</p>
       <div class="detail-tags"><span>Python</span><span>Data Integration</span><span>Exploratory Analysis</span><span>OLS Regression</span><span>Composite Index</span></div>
       <div class="detail-actions">
         <a class="button primary" href="https://drive.google.com/file/d/1nbHPVudNr2qjoU4TBGLjelIrMqJG0t54/view?usp=sharing" target="_blank" rel="noopener">Read research report ↗</a>
-        <a class="button secondary" href="https://colab.research.google.com/drive/1A8OWyk82l1si_idBxjJl1OlMsOZu1uim?usp=sharing" target="_blank" rel="noopener">Open Colab notebook ↗</a>
+        <a class="button secondary" href="https://colab.research.google.com/drive/1A8OWyk82l1si_idBxjJl1OlMsOZu1uim?usp=sharing" target="_blank" rel="noopener">Open Python notebook ↗</a>
       </div>
     </section>
     <div class="detail-content">
       <section class="detail-section">
         <p class="detail-kicker">01 / Research question</p>
         <h2>Where do mental health needs and service gaps overlap?</h2>
-        <p>Statewide averages can hide substantial differences between counties. This project examines how frequent mental distress varies across California and how that variation relates to economic vulnerability and mental health provider availability.</p>
-        <p>The goal was to develop a transparent, county-level starting point for thinking about where outreach and further local needs assessments may be most useful.</p>
+        <p>Statewide averages can hide substantial differences between counties. This analysis examines how frequent mental distress varies across California and how it relates to economic vulnerability and mental health provider availability. The goal is to identify areas that may warrant closer attention in outreach planning and local needs assessments.</p>
       </section>
       <section class="detail-section">
-        <p class="detail-kicker">02 / Data</p>
-        <h2>Five public sources, one county-level dataset.</h2>
-        <p>I integrated five public datasets using county FIPS codes to create an analysis-ready dataset covering California's 58 counties. HRSA-dependent provider analysis covered 57 counties because one county had missing provider data.</p>
+        <p class="detail-kicker">02 / Data & methods</p>
+        <h2>Five public sources, integrated at the county level.</h2>
+        <p>Five datasets were combined using county FIPS codes to create an analysis-ready dataset covering 58 California counties. Provider-related analysis covered 57 counties because one county had missing HRSA data.</p>
         <ul class="detail-list">
           <li>CDC PLACES — frequent mental distress indicators.</li>
           <li>County Health Rankings — county-level health and socioeconomic measures.</li>
@@ -41,52 +40,40 @@
           <li>HRSA — mental health provider availability.</li>
           <li>Census SAIPE — poverty estimates.</li>
         </ul>
-      </section>
-      <section class="detail-section">
-        <p class="detail-kicker">03 / Methods</p>
-        <h2>From data preparation to prioritization.</h2>
-        <ul class="detail-list">
-          <li>Cleaned and merged source datasets using standardized county FIPS identifiers.</li>
-          <li>Conducted exploratory data analysis and compared frequent mental distress across metro and nonmetro counties.</li>
-          <li>Estimated bivariate and multiple ordinary least squares (OLS) regressions to examine associations with socioeconomic and provider-related indicators.</li>
-          <li>Reviewed model diagnostics, including variance inflation factors and residual patterns.</li>
-          <li>Constructed a composite outreach priority score averaging measures of need, socioeconomic vulnerability, and provider shortage.</li>
-        </ul>
+        <p>Using Python (pandas and statsmodels), the analysis included data cleaning and merging, exploratory analysis, metro/nonmetro comparisons, bivariate and multiple OLS regressions, model diagnostics (including VIF and residual checks), and a composite outreach-priority index.</p>
         <div class="detail-grid">
-          <div class="detail-stat"><strong>58</strong><span>California counties in the integrated dataset</span></div>
+          <div class="detail-stat"><strong>58</strong><span>counties in integrated dataset</span></div>
           <div class="detail-stat"><strong>5</strong><span>public data sources</span></div>
           <div class="detail-stat"><strong>Python</strong><span>pandas · statsmodels · OLS</span></div>
         </div>
       </section>
       <section class="detail-section">
-        <p class="detail-kicker">04 / Findings</p>
-        <h2>Several indicators matter — but not equally.</h2>
+        <p class="detail-kicker">03 / Key findings</p>
+        <h2>Economic hardship and provider shortage both matter.</h2>
         <ul class="detail-list">
           <li>Poverty had the strongest bivariate association with frequent mental distress (r = 0.762), followed by unemployment (r = 0.508) and the log population-to-provider ratio (r = 0.416).</li>
           <li>In the multiple regression, poverty (β = 0.2834, p &lt; 0.001) and provider shortage (β = 0.8940, p = 0.006) remained statistically significant; unemployment did not (p = 0.919).</li>
-          <li>Nonmetro counties had a higher median frequent mental distress rate than metro counties (17.4% versus 16.7%), although the metro distribution also showed a wide range.</li>
-          <li>The composite score ranked Kern, Tulare, and Madera among the highest-priority counties for further outreach consideration.</li>
+          <li>Nonmetro counties had a higher median frequent mental distress rate than metro counties (17.4% versus 16.7%).</li>
+          <li>Kern, Tulare, and Madera ranked among the highest-priority counties under the constructed composite score.</li>
         </ul>
       </section>
       <section class="detail-section">
-        <p class="detail-kicker">05 / Implications</p>
-        <h2>Use the index as a starting point, not a verdict.</h2>
-        <p>The results suggest that outreach planning should consider the overlap between mental health need, economic vulnerability, and provider availability rather than relying on a single rural/urban label or one statewide average.</p>
-        <p>The analysis points toward locally validated pilot outreach, attention to provider capacity, and ongoing evaluation of whether services are reaching communities with overlapping needs.</p>
-        <div class="detail-note"><strong>Scope & limitations.</strong> This is a county-level observational analysis. Associations should not be interpreted as causal effects. The composite priority score is a constructed index intended to support further local needs assessments; it is not an official California DHCS ranking.</div>
+        <p class="detail-kicker">04 / Interpretation</p>
+        <h2>A screening tool for further investigation — not a final ranking.</h2>
+        <p>The findings suggest that outreach planning may benefit from considering mental health need, economic vulnerability, and provider availability together, rather than relying on a single indicator or a metro/nonmetro label.</p>
+        <div class="detail-note"><strong>Limitations.</strong> This is a county-level observational analysis; associations should not be interpreted as causal effects. The composite priority score is a constructed index for further consideration, not an official California DHCS ranking.</div>
       </section>
       <section class="detail-section">
-        <p class="detail-kicker">06 / Materials</p>
-        <h2>Review the analysis.</h2>
-        <p>The full report and reproducible analysis notebook provide additional detail on data preparation, model specifications, diagnostics, and visualizations.</p>
+        <p class="detail-kicker">05 / Research materials</p>
+        <h2>Review the report and analysis.</h2>
         <div class="detail-actions">
-          <a class="button primary" href="https://drive.google.com/file/d/1nbHPVudNr2qjoU4TBGLjelIrMqJG0t54/view?usp=sharing" target="_blank" rel="noopener">Read full report ↗</a>
-          <a class="button secondary" href="https://colab.research.google.com/drive/1A8OWyk82l1si_idBxjJl1OlMsOZu1uim?usp=sharing" target="_blank" rel="noopener">View Python notebook ↗</a>
-          <a class="button secondary" href="../index.html#projects">More projects</a>
+          <a class="button primary" href="https://drive.google.com/file/d/1nbHPVudNr2qjoU4TBGLjelIrMqJG0t54/view?usp=sharing" target="_blank" rel="noopener">Full research report ↗</a>
+          <a class="button secondary" href="https://colab.research.google.com/drive/1A8OWyk82l1si_idBxjJl1OlMsOZu1uim?usp=sharing" target="_blank" rel="noopener">Python notebook ↗</a>
+          <a class="button secondary" href="../index.html#research">Back to research</a>
         </div>
       </section>
     </div>
   </main>
-  <footer class="detail-footer"><span>© 2026 Valeria Li</span><span>Independent Data Analysis Project</span></footer>
+  <footer class="detail-footer"><span>© 2026 Valeria Li</span><span>County-level Mental Health Analysis</span></footer>
 </body>
 </html>
