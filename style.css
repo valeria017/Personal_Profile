@@ -660,3 +660,18 @@ footer {
   border-color: var(--accent-ink);
   color: #ffffff;
 }
+
+
+/* Consistent mint resource buttons */
+.mint-button,
+.pathwise-page .detail-hero .detail-actions .button.primary {
+  background: var(--accent) !important;
+  border: 1px solid var(--accent-ink) !important;
+  color: #ffffff !important;
+}
+.mint-button:hover,
+.pathwise-page .detail-hero .detail-actions .button.primary:hover {
+  background: var(--accent-ink) !important;
+  border-color: var(--accent-ink) !important;
+  color: #ffffff !important;
+}
