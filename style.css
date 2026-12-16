@@ -583,3 +583,31 @@ footer {
  .detail-grid { grid-template-columns:1fr; }
  .detail-footer { flex-direction:column; gap:8px; }
 }
+/* Homepage research and project layout */
+.research-list {
+  max-width: 1050px;
+  margin-left: auto;
+  display: grid;
+  gap: 18px;
+}
+.research-item {
+  display: grid;
+  grid-template-columns: .72fr 1.28fr;
+  gap: 5vw;
+  padding: 34px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+.research-item h3 {
+  font-size: 1.65rem;
+  line-height: 1.15;
+  letter-spacing: -.04em;
+  margin-bottom: 8px;
+}
+.research-item-content { color: var(--muted); }
+.research-item-content p + p { margin-top: 14px; }
+.project-grid-single { grid-template-columns: minmax(0, 1fr); }
+.project-grid-single .project-card { max-width: 680px; min-height: 0; }
+@media (max-width: 900px) {
+  .research-item { grid-template-columns: 1fr; }
+}
